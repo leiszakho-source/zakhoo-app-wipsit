@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #090a0d;
+  --bg-surface: #12141a;
+  --bg-surface-elevated: #191c24;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text-primary: #f4f5f7;
+  --text-secondary: #9aa0ac;
+  --accent-red: #ef233c;
+  --accent-red-hover: #ff3049;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth transitions for active light wall without clipping */
+@keyframes pulse-red-white {
+  0%, 100% {
+    background-color: #ffffff;
+  }
+  50% {
+    background-color: #ef1010;
+  }
+}
+
+@keyframes pulse-red-glow {
+  0%, 100% {
+    background-color: #5c040c;
+  }
+  50% {
+    background-color: #ff0d1f;
+  }
+}
+
+@keyframes pulse-white-glow {
+  0%, 100% {
+    background-color: #a3a3a3;
+  }
+  50% {
+    background-color: #ffffff;
+  }
+}
+
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.safe-top {
+  padding-top: max(0px, env(safe-area-inset-top));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reduced-safe {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Clean custom number/date input styling for dark theme */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) opacity(0.75);
+  cursor: pointer;
+}

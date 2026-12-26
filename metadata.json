@@ -1,0 +1,10 @@
+{
+  "name": "Remix ڕۆناهیا لایڤ — Ronahiya Live",
+  "description": "کۆنترۆلا ئۆنلاین یا فلاشا مۆبایلێ و ڕۆناهیا شاشەیێ ب ڕەنگێ سور و سپی د ئێک دەم دا ب دیارکرنا دەمژمێر و چرکە ژ لایێ ئەدمینی ڤە.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
